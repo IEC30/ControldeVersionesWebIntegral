@@ -70,3 +70,8 @@ Route::get('/login', [AuthController::class, 'viewLogin'])->name('login.view');
 Route::get('/bienvenidos', function () {
     return view('bienvenidos');
 })->name('bienvenidos');
+
+//Ruta para la vista de chat AI
+Route::get('/chat', function () {
+    return view ('chat');
+})->name('chat');

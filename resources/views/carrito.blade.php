@@ -290,7 +290,7 @@
             <a href="/login" class="nav-item active">Login</a>
             <a href="#" class="nav-item">Inventario</a>
             <a href="/create-products" class="nav-item">Products</a>
-            <a href="#" class="nav-item">Configuración</a>
+            <a href="/chat" class="nav-item">Chat IA</a>
             <a href="/carrito" class="nav-item">Carrito</a>
 
             <div class="user-profile">
