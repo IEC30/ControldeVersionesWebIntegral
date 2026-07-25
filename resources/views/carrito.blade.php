@@ -294,7 +294,11 @@
             <a href="/carrito" class="nav-item">Carrito</a>
 
             <div class="user-profile">
-                <span style="font-size: 0.85rem; font-weight: 600;">Edgar SM</span>
+                 @auth 
+
+            <h3>{{ Auth::user()->name }}</h3>
+
+             @endauth
                 <div class="avatar">ES</div>
             </div>
         </div>
