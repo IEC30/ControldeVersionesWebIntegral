@@ -43,6 +43,7 @@ class AuthController extends Controller
         }
 
         Auth::login($user);
-        return redirect()->route('bienvenidos');
+        return redirect()->route('carrito');
     }
+    
 }

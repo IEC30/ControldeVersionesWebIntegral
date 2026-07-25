@@ -5,6 +5,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PaypalController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\ChatController;
+use App\Http\Controllers\WeatherController;
+use App\Http\Controllers\MapsController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\NewPasswordController;
 
 //Ruta predeterminada al iniciar la aplicación
 Route::get('/', function () {
@@ -72,6 +77,34 @@ Route::get('/bienvenidos', function () {
 })->name('bienvenidos');
 
 //Ruta para la vista de chat AI
-Route::get('/chat', function () {
-    return view ('chat');
-})->name('chat');
+//Route::get('/chat', function () {
+  //  return view ('chat');
+//})->name('chat');
+
+
+Route::get('/chat', [ChatController::class, 'index']);
+Route::post('/preguntar', [ChatController::class, 'preguntar']);
+
+
+//Ruta para la vista del clima
+Route::get('/clima', [WeatherController::class, 'index'])->name('clima');
+
+//Ruta para la vista del mapa
+Route::get('/maps', [MapsController::class, 'index']);
+
+
+// Formulario para solicitar el enlace de recuperación
+Route::get('recuperar-contrasena', [PasswordResetLinkController::class, 'create'])
+    ->name('password.request');
+
+// Envía el correo con el enlace
+Route::post('recuperar-contrasena', [PasswordResetLinkController::class, 'store'])
+    ->name('password.email');
+
+// Formulario para escribir la nueva contraseña (vía token que llega al correo)
+Route::get('restablecer-contrasena/{token}', [NewPasswordController::class, 'create'])
+    ->name('password.reset');
+
+// Guarda la nueva contraseña en la base de datos
+Route::post('restablecer-contrasena', [NewPasswordController::class, 'store'])
+    ->name('password.update');

@@ -37,9 +37,14 @@ return [
 
     //Implementacion de google en los archivos de configuración para que Socialite pueda usar estas credenciales
     'google' => [
-    'client_id' => env('GOOGLE_CLIENT_ID'),
-    'client_secret' => env('GOOGLE_CLIENT_SECRET'),
-    'redirect' => env('GOOGLE_REDIRECT_URI'),
-],
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
+    'weather' => [
+        'key' => env('WEATHER_API_KEY'),
+        'url' => env('WEATHER_API_URL'),
+    ],
 
 ];

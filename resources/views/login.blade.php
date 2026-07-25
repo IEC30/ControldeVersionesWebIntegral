@@ -15,5 +15,12 @@
         cursor:pointer;">Iniciar sesión con Google
         </button>
     </a>
+
+    <div style="margin-top: 15px;">
+        <a href="{{ route('password.request') }}" style="color: #666; text-decoration: none; font-size: 14px; font-family: sans-serif;">
+            ¿Olvidaste tu contraseña?
+        </a>
+    </div>
+
 </body>
 </html>

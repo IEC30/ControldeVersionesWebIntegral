@@ -150,10 +150,12 @@ ${pregunta}
                 .then(response => {
 
                     if (!response.ok) {
-                        throw new Error(
-                            'Error HTTP: ' + response.status
-                        );
-                    }
+                return response.text().then(texto => {
+                    console.log(texto);
+                    throw new Error(texto);
+                })    ;
+                
+                }
 
                     return response.json();
 
