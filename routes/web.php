@@ -108,3 +108,8 @@ Route::get('restablecer-contrasena/{token}', [NewPasswordController::class, 'cre
 // Guarda la nueva contraseña en la base de datos
 Route::post('restablecer-contrasena', [NewPasswordController::class, 'store'])
     ->name('password.update');
+    
+//Ruta de la nueva Rama
+Route::get('/mi-nueva-vista', function () {
+    return view('nueva-vista');
+});
